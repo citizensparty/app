@@ -380,6 +380,8 @@ function restoreKey(done){
   el.onclick=async e=>{const a=e.target.closest("[data-cpa]");if(!a)return;const act=a.dataset.cpa;if(act==="back")return welcome(done);
     if(act==="scan")return scan(el,w=>{el.querySelector("#cp-w").value=w;upd()});
     const w=el.querySelector("#cp-w").value.trim().toLowerCase().split(/\s+/).join(" ");
+    const nw=w?w.split(" ").length:0;
+    if(nw!==12){el.querySelector("#cp-e").textContent=nw<12?"You've entered "+nw+" of 12 words. "+(12-nw===1?"1 more to go.":(12-nw)+" more to go."):"That's more than 12 words.";return}
     if(!N.validateWords(w)){el.querySelector("#cp-e").textContent="Those words don't check out. Check the spelling and the order.";return}
     await saveWords(w);done()};
 }
